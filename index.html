@@ -1,0 +1,274 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Love Plovdiv - A4 PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Lato:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #e67e22;
+      --bg-warm: #fffaf1;
+      --text-dark: #4e342e;
+      --text-body: #5d4037;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* Standard A4 dimensions */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background-color: var(--bg-warm);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1;
+      font-size: 3.5rem;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    p {
+      color: var(--text-body);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .secondary-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--text-body);
+    }
+
+    .bullet-item i {
+      color: var(--primary);
+      margin-top: 3px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      h3 {
+        font-size: 12px;       /* малко по-голям и четим шрифт */
+        text-transform: none;  /* махаме uppercase */
+        white-space: normal;   /* позволяваме пренасяне */
+        word-break: break-word;/* ако е дълга дума */
+      }
+
+      /* ако искаш гридът да стане 2 колони */
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      body {
+        background-color: #f1f5f9;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        font-family: 'Lato', sans-serif;
+      }
+
+      .a4-page {
+        width: 210mm;
+        height: auto;
+      }
+
+      .secondary-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .grid {
+        display: flex !important;
+        flex-direction: column;
+      }
+
+      .grid > div:has(h2) {
+        order: 1;
+      }
+
+      .grid > div:has(img) {
+      order: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .a4-page {
+        box-shadow: none;
+        margin: 0;
+      }
+
+      .print-btn {
+        display: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="a4-page">
+    <!-- Header -->
+    <header class="text-center mb-6">
+      <h1>Why I Love Plovdiv</h1>
+      <p class="text-primary font-bold tracking-[0.2em] uppercase text-xs">The Oldest Living City in Europe</p>
+    </header>
+
+    <!-- Main Image -->
+    <div class="mb-6">
+      <img
+        src="https://architectureprizecom.s3-us-west-2.amazonaws.com/uploads/97559376/22-18307-24/medium/35f2850667e99a4aba1b623192a7e592.jpg?auto=format&fit=crop&q=80&w=1200"
+        alt="Roman Theatre" class="hero-img">
+      <p class="text-right italic text-[10px] mt-1 opacity-60">Plovdiv’s Ancient Roman Theatre</p>
+    </div>
+
+    <!-- Section 1: History -->
+    <div class="grid grid-cols-2 gap-8 mb-6">
+      <div>
+        <h2>Ancient History</h2>
+        <p>Plovdiv is one of the world's oldest cities, with a history spanning over 8,000 years. Today, it beautifully
+          blends its ancient ruins with a modern urban lifestyle.</p>
+        <div class="bullet-item">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Continuously inhabited for millennia.</span>
+        </div>
+        <div class="bullet-item">
+          <i class="fa-solid fa-landmark-dome"></i>
+          <span>Roman heritage in the heart of the city.</span>
+        </div>
+      </div>
+      <div>
+        <img
+          src="https://spcdn.shortpixel.ai/spio/ret_img,q_cdnize,to_webp,s_webp/visitbulgaria.com/wp-content/uploads/2020/imported/9_1-scaled.jpg?auto=format&fit=crop&q=80&w=600"
+          alt="Old Town" class="secondary-img">
+      </div>
+    </div>
+
+    <!-- Section 2: Culture -->
+    <div class="grid grid-cols-2 gap-8 mb-6">
+      <div>
+        <img
+          src="https://cdn.getyourguide.com/img/location/38fa76adda2d8d9f.jpeg/99.jpg?auto=format&fit=crop&q=80&w=600"
+          alt="Kapana District" class="secondary-img">
+      </div>
+      <div>
+        <h2>Culture & Art</h2>
+        <p>The city is a hub of creativity, especially in the Kapana district. It’s full of art galleries, street
+          performances, and amazing festivals.</p>
+        <div class="bullet-item">
+          <i class="fa-solid fa-palette"></i>
+          <span>The "Trap" (Kapana) creative district.</span>
+        </div>
+        <div class="bullet-item">
+          <i class="fa-solid fa-masks-theater"></i>
+          <span>Alive with music and creative energy.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlight Quote -->
+    <div class="bg-orange-50 p-5 rounded-lg border-l-4 border-orange-400 italic mb-6">
+      <p class="mb-0 text-center text-lg text-orange-900 font-bold">Ancient. Modern. Unique. Plovdiv is a city that
+        inspires every visitor.</p>
+    </div>
+
+    <!-- Bottom Points -->
+    <div class="grid grid-cols-3 gap-4 text-center mb-8">
+      <div class="p-2 border border-orange-100 rounded-md">
+        <i class="fa-solid fa-mountain-sun text-orange-500 mb-1"></i>
+        <h3 class="text-[10px] font-bold uppercase">Seven Hills</h3>
+      </div>
+      <div class="p-2 border border-orange-100 rounded-md">
+        <i class="fa-solid fa-camera-retro text-orange-500 mb-1"></i>
+        <h3 class="text-[10px] font-bold uppercase">Photography</h3>
+      </div>
+      <div class="p-2 border border-orange-100 rounded-md">
+        <i class="fa-solid fa-face-smile text-orange-500 mb-1"></i>
+        <h3 class="text-[10px] font-bold uppercase">Modern Life</h3>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto pt-4 border-t border-orange-100 flex justify-between items-center">
+      <div>
+        <p class="text-[10px] mb-0 font-bold">SCHOOL PROJECT: PLOVDIV CITY PROFILE</p>
+        <p class="text-[9px] mb-0 opacity-70">European Capital of Culture • VisitPlovdiv.com</p>
+      </div>
+      <div class="flex gap-3 text-orange-200 text-xl">
+        <i class="fa-solid fa-landmark"></i>
+        <i class="fa-solid fa-paint-brush"></i>
+        <i class="fa-solid fa-sun"></i>
+      </div>
+    </footer>
+  </div>
+
+
+</body>
+
+</html>
